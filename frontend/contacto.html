@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike - Contacto Comercial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <img src="assets/imagenes/logo-nike.webp" alt="Nike Logo" class="header__logo-img">
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item nav__item--dropdown">
+                        <a href="#" class="nav__link">Categorías ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-menu__link">Running</a></li>
+                            <li><a href="#" class="dropdown-menu__link">Urbano</a></li>
+                            <li><a href="#" class="dropdown-menu__link">Basketball</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item"><a href="index.html" class="nav__link">Catálogo</a></li>
+                    <li class="nav__item"><a href="contacto.html" class="nav__link nav__link--active">Contacto</a></li>
+                    <li class="nav__item"><a href="admin.html" class="nav__link">Admin</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__cart-icon" id="cart-toggle">
+                🛒 <span class="header__cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-cart sidebar-cart--hidden" id="sidebar-cart">
+        <div class="sidebar-cart__header">
+            <h3>Tu Carrito</h3>
+            <button class="sidebar-cart__close" id="cart-close">×</button>
+        </div>
+        <div class="sidebar-cart__body" id="cart-items">
+            <p class="sidebar-cart__empty">El carrito está vacío.</p>
+        </div>
+        <div class="sidebar-cart__footer">
+            <div class="sidebar-cart__total">Total: $<span id="cart-total">0</span></div>
+            <button class="sidebar-cart__buy-btn" id="btn-checkout">Finalizar Compra</button>
+            <div id="checkout-feedback" class="form__error-msg"></div>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="contact-section">
+            <h2 class="contact-section__title">Formulario de Interés (Leads)</h2>
+            <p class="contact-section__subtitle">Déjanos tus datos y un asesor comercial se pondrá en contacto contigo.</p>
+            
+            <form class="form" id="contact-form">
+                <div class="form__group">
+                    <label for="nombre" class="form__label">Nombre Completo *</label>
+                    <input type="text" id="nombre" class="form__input" placeholder="Ej: Juan Pérez" required>
+                    <span class="form__error-msg" id="error-nombre"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="correo" class="form__label">Correo Electrónico *</label>
+                    <input type="email" id="correo" class="form__input" placeholder="ejemplo@correo.com" required>
+                    <span class="form__error-msg" id="error-correo"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="telefono" class="form__label">Teléfono</label>
+                    <input type="tel" id="telefono" class="form__input" placeholder="Ej: +54 9 11 234567">
+                </div>
+
+                <div class="form__group">
+                    <label for="mensaje" class="form__label">Mensaje / Consulta *</label>
+                    <textarea id="mensaje" class="form__textarea" placeholder="¿En qué calzado estás interesado?" required></textarea>
+                    <span class="form__error-msg" id="error-mensaje"></span>
+                </div>
+
+                <button type="submit" class="form__submit-btn">Enviar Solicitud</button>
+            </form>
+            <div id="form-feedback" class="form__feedback form__feedback--hidden"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Nike, Inc. <a href="#" class="footer__link">Términos y Condiciones</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>
