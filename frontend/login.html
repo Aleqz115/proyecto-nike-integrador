@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike - Acceso Administrativo</title>
+    <meta name="description" content="Panel de acceso interno Nike Store. Solo personal autorizado.">
+    <meta property="og:title" content="Nike - Login Administrativo">
+    <meta property="og:description" content="Acceso al panel de control de Nike Calzados.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+
+    <main class="login-main">
+        <div class="login-card">
+            <img src="assets/imagenes/logo-nike.webp" alt="Nike Logo" class="login-card__logo">
+            <h1 class="login-card__title">Acceso Administrativo</h1>
+
+            <form class="form" id="form-login" novalidate>
+                <div class="form__group">
+                    <label for="login-email" class="form__label">Email</label>
+                    <input type="email" id="login-email" class="form__input" placeholder="admin@nike.com" required>
+                    <span class="form__error-msg" id="error-email"></span>
+                </div>
+                <div class="form__group">
+                    <label for="login-password" class="form__label">Contraseña</label>
+                    <input type="password" id="login-password" class="form__input" placeholder="••••••••" required>
+                    <span class="form__error-msg" id="error-password"></span>
+                </div>
+                <span class="form__error-msg" id="error-general"></span>
+                <button type="submit" class="form__submit-btn" id="btn-submit-login">Ingresar</button>
+            </form>
+
+            <p class="login-card__back">
+                <a href="index.html" class="login-card__back-link">← Volver a la tienda</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

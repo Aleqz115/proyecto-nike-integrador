@@ -1,45 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("btn-login").addEventListener("click", procesarLogin);
-});
+    const rol = sessionStorage.getItem("user_role");
+    const nombre = sessionStorage.getItem("user_nombre");
 
-async function procesarLogin() {
-    const email = document.getElementById("input-email").value.trim();
-    const password = document.getElementById("input-password").value;
-    const errorMsg = document.getElementById("error-login");
-
-    errorMsg.textContent = "";
-
-    if (!email || !password) {
-        errorMsg.textContent = "Completá todos los campos.";
+    if (rol !== "administrador") {
+        window.location.href = "login.html";
         return;
     }
 
-    try {
-        const response = await fetch("http://127.0.0.1:8000/api/usuarios/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
+    document.getElementById("user-display-role").textContent = nombre || "Administrador";
 
-        const data = await response.json();
+    document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
+        sessionStorage.clear();
+        window.location.href = "login.html";
+    });
 
-        if (response.ok && data.acceso_concedido) {
-            sessionStorage.setItem("user_role", data.rol);
-            sessionStorage.setItem("user_nombre", data.nombre);
-
-            document.getElementById("auth-section").classList.add("form__feedback--hidden");
-            document.getElementById("dashboard-section").classList.remove("dashboard--hidden");
-            document.getElementById("user-display-role").textContent = data.nombre;
-
-            cargarLeads();
-            inicializarGrafico();
-        } else {
-            errorMsg.textContent = data.detail || "Acceso denegado.";
-        }
-    } catch (error) {
-        document.getElementById("error-login").textContent = "Error de conexión con el servidor.";
-    }
-}
+    cargarLeads();
+    inicializarGrafico();
+});
 
 async function cargarLeads() {
     try {

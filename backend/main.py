@@ -1,9 +1,11 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from typing import List
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from typing import List, Optional
 from database import obtener_conexion
 from schemas import LeadCreate, CartItem, LoginRequest
-import hashlib
+import hashlib, os
 
 app = FastAPI(title="Nike Store - MVP Backend API")
 
@@ -19,19 +21,55 @@ def hash_password(password: str) -> str:
     return hashlib.sha256(password.encode()).hexdigest()
 
 
+FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
+app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")
+app.mount("/css", StaticFiles(directory=os.path.join(FRONTEND_DIR, "css")), name="css")
+app.mount("/js", StaticFiles(directory=os.path.join(FRONTEND_DIR, "js")), name="js")
+
 @app.get("/")
-def inicio():
-    return {"mensaje": "Servidor Nike Store funcionando correctamente"}
+@app.get("/index.html")
+def index():
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+@app.get("/contacto.html")
+def contacto():
+    return FileResponse(os.path.join(FRONTEND_DIR, "contacto.html"))
+
+@app.get("/admin.html")
+def admin():
+    return FileResponse(os.path.join(FRONTEND_DIR, "admin.html"))
+
+@app.get("/login.html")
+def login_page():
+    return FileResponse(os.path.join(FRONTEND_DIR, "login.html"))
+
+@app.get("/running.html")
+def running():
+    return FileResponse(os.path.join(FRONTEND_DIR, "running.html"))
+
+@app.get("/urbano.html")
+def urbano():
+    return FileResponse(os.path.join(FRONTEND_DIR, "urbano.html"))
+
+@app.get("/basketball.html")
+def basketball():
+    return FileResponse(os.path.join(FRONTEND_DIR, "basketball.html"))
 
 
 @app.get("/api/productos")
-def listar_productos():
+def listar_productos(categoria: Optional[str] = Query(None)):
     conexion = obtener_conexion()
     if not conexion:
         raise HTTPException(status_code=500, detail="Error de conexión a la base de datos")
     cursor = conexion.cursor(dictionary=True)
     try:
-        cursor.execute("SELECT id, nombre, marca, descripcion, precio, stock, imagen_url FROM productos")
+        if categoria:
+            cursor.execute(
+                "SELECT id, nombre, marca, descripcion, precio, stock, imagen_url FROM productos WHERE categoria = %s",
+                (categoria,)
+            )
+        else:
+            cursor.execute("SELECT id, nombre, marca, descripcion, precio, stock, imagen_url FROM productos")
         return cursor.fetchall()
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

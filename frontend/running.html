@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Running - Calzado de Alto Rendimiento</title>
+    <meta name="description" content="Descubrí la línea Running de Nike. Tecnología Pegasus y Air Zoom para maximizar tu rendimiento en cada kilómetro.">
+    <meta property="og:title" content="Nike Running - Calzado de Alto Rendimiento">
+    <meta property="og:description" content="Zapatillas Nike Running con tecnología de última generación para corredores.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-categoria="running">
+
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <img src="assets/imagenes/logo-nike.webp" alt="Nike Logo" class="header__logo-img">
+            </div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item nav__item--dropdown">
+                        <a href="#" class="nav__link nav__link--active">Categorías ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="running.html" class="dropdown-menu__link">Running</a></li>
+                            <li><a href="urbano.html" class="dropdown-menu__link">Urbano</a></li>
+                            <li><a href="basketball.html" class="dropdown-menu__link">Basketball</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item"><a href="index.html" class="nav__link">Catálogo</a></li>
+                    <li class="nav__item"><a href="contacto.html" class="nav__link">Contacto</a></li>
+                    <li class="nav__item"><a href="login.html" class="nav__link nav__link--login">Login</a></li>
+                </ul>
+            </nav>
+            <div class="header__cart-icon" id="cart-toggle">
+                🛒 <span class="header__cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-cart sidebar-cart--hidden" id="sidebar-cart">
+        <div class="sidebar-cart__header">
+            <h3>Tu Carrito</h3>
+            <button class="sidebar-cart__close" id="cart-close">×</button>
+        </div>
+        <div class="sidebar-cart__body" id="cart-items">
+            <p class="sidebar-cart__empty">El carrito está vacío.</p>
+        </div>
+        <div class="sidebar-cart__footer">
+            <div class="sidebar-cart__total">Total: $<span id="cart-total">0</span></div>
+            <button class="sidebar-cart__buy-btn" id="btn-checkout">Finalizar Compra</button>
+            <div id="checkout-feedback" class="form__error-msg"></div>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <section class="categoria-hero categoria-hero--running">
+            <div class="categoria-hero__content">
+                <span class="categoria-hero__tag">Colección Running</span>
+                <h1 class="categoria-hero__title">Diseñado para<strong>Superar Límites</strong></h1>
+                <p class="categoria-hero__desc">Tecnología Nike Pegasus y Air Zoom para llevarte más lejos, más rápido, con cada zancada.</p>
+                <a href="#productos" class="categoria-hero__cta">Ver Productos</a>
+            </div>
+            <div class="categoria-hero__shoe">
+                <img src="https://nikearprod.vtexassets.com/arquivos/ids/1283578-1000-1000?v=638715075280370000&width=1000&height=1000&aspect=true" alt="Nike Pegasus Running">
+            </div>
+        </section>
+
+        <div class="features-strip">
+            <div class="features-strip__item">Envío Gratis en compras +$50.000</div>
+            <div class="features-strip__item">Garantía oficial Nike 1 año</div>
+            <div class="features-strip__item">Devolución gratis en 30 días</div>
+            <div class="features-strip__item">Tallas del 36 al 46</div>
+        </div>
+
+        <section class="catalog" id="productos">
+            <h2 class="catalog__title">Running — Catálogo</h2>
+            <div class="catalog__grid" id="catalog-grid">
+                <p class="catalog__loading">Cargando productos...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Nike, Inc. Todos los derechos reservados. <a href="#" class="footer__link">Términos y Condiciones</a></p>
+    </footer>
+
+    <div class="cookie-banner cookie-banner--hidden" id="cookie-banner">
+        <div class="cookie-banner__content">
+            <p class="cookie-banner__text">Utilizamos cookies para optimizar tu experiencia en nuestra plataforma de calzados Nike.</p>
+            <div class="cookie-banner__buttons">
+                <button class="cookie-banner__btn cookie-banner__btn--accept" id="btn-accept-cookies">Aceptar</button>
+                <button class="cookie-banner__btn cookie-banner__btn--reject" id="btn-reject-cookies">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/categoria.js"></script>
+</body>
+</html>

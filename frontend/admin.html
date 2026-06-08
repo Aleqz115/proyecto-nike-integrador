@@ -23,14 +23,14 @@
                     <li class="nav__item nav__item--dropdown">
                         <a href="#" class="nav__link">Categorías ▾</a>
                         <ul class="dropdown-menu">
-                            <li><a href="#" class="dropdown-menu__link">Running</a></li>
-                            <li><a href="#" class="dropdown-menu__link">Urbano</a></li>
-                            <li><a href="#" class="dropdown-menu__link">Basketball</a></li>
+                            <li><a href="running.html" class="dropdown-menu__link">Running</a></li>
+                            <li><a href="urbano.html" class="dropdown-menu__link">Urbano</a></li>
+                            <li><a href="basketball.html" class="dropdown-menu__link">Basketball</a></li>
                         </ul>
                     </li>
                     <li class="nav__item"><a href="index.html" class="nav__link">Catálogo</a></li>
                     <li class="nav__item"><a href="contacto.html" class="nav__link">Contacto</a></li>
-                    <li class="nav__item"><a href="admin.html" class="nav__link nav__link--active">Admin</a></li>
+                    <li class="nav__item"><a href="login.html" class="nav__link nav__link--login">Login</a></li>
                 </ul>
             </nav>
             <div class="header__cart-icon" id="cart-toggle">
@@ -56,25 +56,14 @@
 
     <main class="main-content">
 
-        <section class="auth-section" id="auth-section">
-            <h2 class="auth-section__title">Acceso Administrativo</h2>
-            <div class="form">
-                <div class="form__group">
-                    <label for="input-email" class="form__label">Email</label>
-                    <input type="email" id="input-email" class="form__input" placeholder="admin@nike.com">
+        <section class="dashboard" id="dashboard-section">
+            <div class="dashboard__header">
+                <div>
+                    <h2 class="dashboard__title">Panel de Control</h2>
+                    <p class="dashboard__welcome">Bienvenido, <strong><span id="user-display-role"></span></strong>.</p>
                 </div>
-                <div class="form__group">
-                    <label for="input-password" class="form__label">Contraseña</label>
-                    <input type="password" id="input-password" class="form__input" placeholder="••••••••">
-                </div>
-                <span class="form__error-msg" id="error-login"></span>
-                <button id="btn-login" class="form__submit-btn">Ingresar</button>
+                <button class="dashboard__logout-btn" id="btn-cerrar-sesion">Cerrar Sesión</button>
             </div>
-        </section>
-
-        <section class="dashboard dashboard--hidden" id="dashboard-section">
-            <h2 class="dashboard__title">Panel de Control</h2>
-            <p class="dashboard__welcome">Bienvenido, <strong><span id="user-display-role"></span></strong>.</p>
 
             <div class="dashboard__charts">
                 <div class="chart-container">
