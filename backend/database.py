@@ -1,16 +1,16 @@
-from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+import mysql.connector
+from mysql.connector import Error
 
-DATABASE_URL = "sqlite:///./nike_shop.db"
-
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
-
-def get_db():
-    db = SessionLocal()
+def obtener_conexion():
     try:
-        yield db
-    finally:
-        db.close()
+        conexion = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="",
+            database="tienda_calzados"
+        )
+        if conexion.is_connected():
+            return conexion
+    except Error as e:
+        print(f"Error al conectar a MySQL: {e}")
+        return None

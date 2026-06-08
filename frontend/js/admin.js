@@ -1,58 +1,90 @@
-const API_URL = "http://127.0.0.1:8000";
-
 document.addEventListener("DOMContentLoaded", () => {
-    const btnLogin = document.getElementById("btn-login");
-    btnLogin.addEventListener("click", procesarLogin);
+    document.getElementById("btn-login").addEventListener("click", procesarLogin);
 });
 
 async function procesarLogin() {
-    const rolSeleccionado = document.getElementById("role-select").value;
-    
+    const email = document.getElementById("input-email").value.trim();
+    const password = document.getElementById("input-password").value;
+    const errorMsg = document.getElementById("error-login");
+
+    errorMsg.textContent = "";
+
+    if (!email || !password) {
+        errorMsg.textContent = "Completá todos los campos.";
+        return;
+    }
+
     try {
-        const response = await fetch(`${API_URL}/api/usuarios/login?rol=${rolSeleccionado}`, {
-            method: "POST"
+        const response = await fetch("http://127.0.0.1:8000/api/usuarios/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
         });
+
         const data = await response.json();
 
         if (response.ok && data.acceso_concedido) {
             sessionStorage.setItem("user_role", data.rol);
-            
+            sessionStorage.setItem("user_nombre", data.nombre);
+
             document.getElementById("auth-section").classList.add("form__feedback--hidden");
             document.getElementById("dashboard-section").classList.remove("dashboard--hidden");
-            document.getElementById("user-display-role").textContent = data.rol.toUpperCase();
+            document.getElementById("user-display-role").textContent = data.nombre;
 
+            cargarLeads();
             inicializarGrafico();
         } else {
-            alert("Acceso denegado: " + data.detalle);
+            errorMsg.textContent = data.detail || "Acceso denegado.";
         }
     } catch (error) {
-        alert("Error de conexión al autenticar.");
+        document.getElementById("error-login").textContent = "Error de conexión con el servidor.";
+    }
+}
+
+async function cargarLeads() {
+    try {
+        const response = await fetch("http://127.0.0.1:8000/api/admin/leads");
+        if (!response.ok) return;
+        const leads = await response.json();
+
+        const tbody = document.getElementById("leads-tbody");
+        tbody.innerHTML = "";
+        leads.forEach(lead => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${lead.nombre}</td>
+                <td>${lead.correo}</td>
+                <td>${lead.telefono || "-"}</td>
+                <td>${lead.mensaje}</td>
+                <td><span class="badge">${lead.estado}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (e) {
+        console.error("Error cargando leads:", e);
     }
 }
 
 async function inicializarGrafico() {
     try {
-        const response = await fetch(`${API_URL}/api/admin/metricas-leads`);
-        const datosMetricas = await response.json();
+        const response = await fetch("http://127.0.0.1:8000/api/admin/metricas-leads");
+        const datos = await response.json();
 
-        const ctx = document.getElementById('leadsChart').getContext('2d');
-        
+        const ctx = document.getElementById("leadsChart").getContext("2d");
         new Chart(ctx, {
-            type: 'bar',
+            type: "bar",
             data: {
-                labels: ['Nuevos', 'En Seguimiento', 'Atendidos'],
+                labels: ["Nuevos", "En Seguimiento", "Atendidos"],
                 datasets: [{
-                    label: 'Cantidad de Leads por Estado',
-                    data: [datosMetricas.nuevos, datosMetricas.seguimiento, datosMetricas.atendidos],
-                    backgroundColor: ['#ff6600', '#111111', '#ccc'],
+                    label: "Leads por Estado",
+                    data: [datos["nuevo"], datos["en seguimiento"], datos["atendido"]],
+                    backgroundColor: ["#ff6600", "#111111", "#ccc"],
                     borderWidth: 1
                 }]
             },
             options: {
                 responsive: true,
-                scales: {
-                    y: { beginAtZero: true }
-                }
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
             }
         });
     } catch (error) {

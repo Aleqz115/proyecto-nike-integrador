@@ -15,9 +15,9 @@ function initCookies() {
     const banner = document.getElementById("cookie-banner");
     const btnAccept = document.getElementById("btn-accept-cookies");
     const btnReject = document.getElementById("btn-reject-cookies");
-    const cookieDecision = localStorage.getItem("cookie_consent");
+    if (!banner) return;
 
-    if (!cookieDecision) {
+    if (!localStorage.getItem("cookie_consent")) {
         banner.classList.remove("cookie-banner--hidden");
     }
 
@@ -39,20 +39,21 @@ function initCarrusel() {
     if (!track || !btnLeft || !btnRight) return;
 
     let index = 0;
+    const total = 3;
 
     btnRight.addEventListener("click", () => {
-        index = (index + 1) % 3;
-        track.style.transform = `translateX(-${(index * 100) / 3}%)`;
+        index = (index + 1) % total;
+        track.style.transform = `translateX(-${(index * 100) / total}%)`;
     });
 
     btnLeft.addEventListener("click", () => {
-        index = (index - 1 + 3) % 3;
-        track.style.transform = `translateX(-${(index * 100) / 3}%)`;
+        index = (index - 1 + total) % total;
+        track.style.transform = `translateX(-${(index * 100) / total}%)`;
     });
 
     setInterval(() => {
-        index = (index + 1) % 3;
-        track.style.transform = `translateX(-${(index * 100) / 3}%)`;
+        index = (index + 1) % total;
+        track.style.transform = `translateX(-${(index * 100) / total}%)`;
     }, 5000);
 }
 
@@ -77,7 +78,6 @@ async function cargarCatalogo() {
     try {
         const response = await fetch(`${API_URL}/api/productos`);
         if (!response.ok) throw new Error("Error en servidor");
-        
         productosData = await response.json();
         renderizarCatalogo();
     } catch (error) {
@@ -93,25 +93,31 @@ function renderizarCatalogo() {
     productosData.forEach(prod => {
         const card = document.createElement("article");
         card.classList.add("card");
-        
+
         const tieneStock = prod.stock > 0;
         const stockTexto = tieneStock ? `Stock: ${prod.stock} u.` : "Agotado";
         const claseStock = prod.stock <= 2 ? "card__stock card__stock--low" : "card__stock";
+
+        const btn = document.createElement("button");
+        btn.className = "card__button";
+        btn.textContent = tieneStock ? "Agregar al Carrito" : "Sin Stock";
+        btn.disabled = !tieneStock;
+        if (tieneStock) {
+            btn.addEventListener("click", () => agregarAlCarrito(prod.id));
+        }
 
         card.innerHTML = `
             <img src="${prod.imagen_url}" alt="${prod.nombre}" class="card__image">
             <div class="card__content">
                 <h4 class="card__title">${prod.nombre}</h4>
-                <p class="card__description">${prod.descripcion}</p>
+                <p class="card__description">${prod.descripcion || prod.marca}</p>
                 <div class="card__meta">
-                    <p class="card__price">$${prod.precio.toLocaleString()}</p>
+                    <p class="card__price">$${Number(prod.precio).toLocaleString()}</p>
                     <p class="${claseStock}">${stockTexto}</p>
                 </div>
-                <button class="card__button" ${!tieneStock ? 'disabled' : ''} onclick="agregarAlCarrito(${prod.id})">
-                    ${tieneStock ? 'Agregar al Carrito' : 'Sin Stock'}
-                </button>
             </div>
         `;
+        card.querySelector(".card__content").appendChild(btn);
         grid.appendChild(card);
     });
 }
@@ -153,7 +159,6 @@ function actualizarCarritoUI() {
     const container = document.getElementById("cart-items");
     const totalSpan = document.getElementById("cart-total");
     const countSpan = document.getElementById("cart-count");
-    
     if (!container) return;
 
     let total = 0;
@@ -169,17 +174,29 @@ function actualizarCarritoUI() {
 
             const div = document.createElement("div");
             div.classList.add("cart-item");
+
+            const btnMenos = document.createElement("button");
+            btnMenos.className = "cart-item__btn";
+            btnMenos.textContent = "-";
+            btnMenos.addEventListener("click", () => cambiarCantidad(item.id, -1));
+
+            const btnMas = document.createElement("button");
+            btnMas.className = "cart-item__btn";
+            btnMas.textContent = "+";
+            btnMas.addEventListener("click", () => cambiarCantidad(item.id, 1));
+
             div.innerHTML = `
                 <div class="cart-item__details">
                     <h4>${item.nombre}</h4>
                     <span class="cart-item__price">$${(item.precio * item.cantidad).toLocaleString()}</span>
                 </div>
                 <div class="cart-item__actions">
-                    <button class="cart-item__btn" onclick="cambiarCantidad(${item.id}, -1)">-</button>
                     <span class="cart-item__qty">${item.cantidad}</span>
-                    <button class="cart-item__btn" onclick="cambiarCantidad(${item.id}, 1)">+</button>
                 </div>
             `;
+            const actions = div.querySelector(".cart-item__actions");
+            actions.prepend(btnMenos);
+            actions.appendChild(btnMas);
             container.appendChild(div);
         });
     }
@@ -206,7 +223,7 @@ async function procesarCompra() {
         const resData = await response.json();
 
         if (response.ok) {
-            alert("¡Compra confirmada! El stock se ha actualizado en tiempo real.");
+            alert("¡Compra confirmada! El stock se ha actualizado.");
             carrito = [];
             actualizarCarritoUI();
             document.getElementById("sidebar-cart").classList.add("sidebar-cart--hidden");

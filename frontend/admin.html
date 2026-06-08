@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nike Admin - Cuadro de Mando</title>
+    <title>Nike Admin - Panel de Control</title>
+    <meta name="description" content="Panel administrativo interno de Nike Store. Acceso restringido por rol.">
+    <meta property="og:title" content="Nike Admin - Panel de Control">
+    <meta property="og:description" content="Panel administrativo interno de Nike Store.">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -11,11 +15,9 @@
 
     <header class="header">
         <div class="header__container">
-            <div class="header__brand" style="display: flex; align-items: center; gap: 0.5rem;">
+            <div class="header__brand">
                 <img src="assets/imagenes/logo-nike.webp" alt="Nike Logo" class="header__logo-img">
-                <span style="font-weight: bold; font-size: 1.1rem; letter-spacing: -0.5px;">Admin</span>
             </div>
-            
             <nav class="nav">
                 <ul class="nav__list">
                     <li class="nav__item nav__item--dropdown">
@@ -31,7 +33,6 @@
                     <li class="nav__item"><a href="admin.html" class="nav__link nav__link--active">Admin</a></li>
                 </ul>
             </nav>
-
             <div class="header__cart-icon" id="cart-toggle">
                 🛒 <span class="header__cart-count" id="cart-count">0</span>
             </div>
@@ -54,32 +55,58 @@
     </div>
 
     <main class="main-content">
+
         <section class="auth-section" id="auth-section">
-            <h2 class="auth-section__title">Control de Acceso (Roles)</h2>
-            <div class="form" style="max-width: 400px; margin: 0 auto;">
+            <h2 class="auth-section__title">Acceso Administrativo</h2>
+            <div class="form">
                 <div class="form__group">
-                    <label for="role-select" class="form__label">Selecciona tu Rol de Usuario:</label>
-                    <select id="role-select" class="form__input">
-                        <option value="cliente">Cliente (Acceso Denegado)</option>
-                        <option value="administrador">Administrador (Acceso Autorizado)</option>
-                    </select>
+                    <label for="input-email" class="form__label">Email</label>
+                    <input type="email" id="input-email" class="form__input" placeholder="admin@nike.com">
                 </div>
-                <button id="btn-login" class="form__submit-btn">Ingresar al Sistema</button>
+                <div class="form__group">
+                    <label for="input-password" class="form__label">Contraseña</label>
+                    <input type="password" id="input-password" class="form__input" placeholder="••••••••">
+                </div>
+                <span class="form__error-msg" id="error-login"></span>
+                <button id="btn-login" class="form__submit-btn">Ingresar</button>
             </div>
         </section>
 
         <section class="dashboard dashboard--hidden" id="dashboard-section">
-            <h2 class="dashboard__title">Panel Ejecutivo de Métricas</h2>
-            <p class="dashboard__welcome">Bienvenido, <span id="user-display-role"></span>.</p>
-            
+            <h2 class="dashboard__title">Panel de Control</h2>
+            <p class="dashboard__welcome">Bienvenido, <strong><span id="user-display-role"></span></strong>.</p>
+
             <div class="dashboard__charts">
                 <div class="chart-container">
-                    <h3>Estado de Leads Comerciales (Zapatillas)</h3>
+                    <h3>Estado de Leads Comerciales</h3>
                     <canvas id="leadsChart"></canvas>
                 </div>
             </div>
+
+            <div class="dashboard__leads">
+                <h3 class="dashboard__leads-title">Leads Recibidos</h3>
+                <table class="leads-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Mensaje</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-tbody">
+                        <tr><td colspan="5">Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
+
     </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Nike, Inc. Todos los derechos reservados. <a href="#" class="footer__link">Términos y Condiciones</a></p>
+    </footer>
 
     <script src="js/main.js"></script>
     <script src="js/admin.js"></script>

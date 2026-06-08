@@ -7,11 +7,12 @@ class LeadCreate(BaseModel):
     telefono: Optional[str] = None
     mensaje: str
 
-    class Config:
-        from_attributes = True
-
 class CartItem(BaseModel):
     id: int
     nombre: str
     precio: float
     cantidad: int
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
